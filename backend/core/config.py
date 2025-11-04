@@ -1,0 +1,42 @@
+from dotenv import load_dotenv
+import os
+from pathlib import Path
+
+from pydantic import BaseModel, PostgresDsn, Field
+
+# Load environment variables from the .env file located in the backend directory
+BASE_DIR = Path(__file__).resolve().parent.parent
+env_path = BASE_DIR / ".env"
+if not env_path.is_file():  # `.env` is not exists
+	raise FileNotFoundError(
+		f"Critical Error: .env file not found at {env_path}\n"
+		"Please create it or check the path."
+	)
+if env_path.stat().st_size == 0:  # env is empty
+	raise ValueError(
+		f"Critical Error: .env file is empty at {env_path}\n"
+		"Please fill it with required environment variables."
+	)
+
+load_dotenv(env_path)
+
+
+class Settings(BaseModel):
+	# Настройки из backend/.env
+	
+	app_host: str = "0.0.0.0"
+	app_port: int = int(os.getenv("BACKEND_PORT"))
+	
+	db_url: PostgresDsn = os.getenv("DB_URL")
+	db_echo: bool = False
+	db_echo_pool: bool = False
+	db_max_overflow: int = 20
+	db_pool_size: int = 10
+	
+	class Config:
+		env_file = ".env"
+		env_file_encoding = "utf-8"
+		case_sensitive = False
+
+
+settings = Settings()
