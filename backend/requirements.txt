@@ -3,3 +3,7 @@ sqlalchemy==2.0.43
 dotenv==0.9.9
 asyncpg==0.30.0
 uvicorn==0.37.0
+passlib==1.7.4
+python-jose==3.5.0
+pydantic[email]==2.12.0a1
+python-multipart==0.0.20

@@ -1,7 +1,7 @@
-from dotenv import load_dotenv
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from pydantic import BaseModel, PostgresDsn, Field
 
 # Load environment variables from the .env file located in the backend directory
@@ -25,13 +25,17 @@ class Settings(BaseModel):
 	# Настройки из backend/.env
 	
 	app_host: str = "0.0.0.0"
-	app_port: int = int(os.getenv("BACKEND_PORT"))
+	app_port: int = int(os.getenv("BACKEND_PORT", "8000"))
 	
 	db_url: PostgresDsn = os.getenv("DB_URL")
 	db_echo: bool = False
 	db_echo_pool: bool = False
 	db_max_overflow: int = 20
 	db_pool_size: int = 10
+	
+	SECRET_KEY: str = os.getenv("JWT_SECRET_KEY")
+	ALGORITHM: str = "HS256"
+	ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 	
 	class Config:
 		env_file = ".env"
